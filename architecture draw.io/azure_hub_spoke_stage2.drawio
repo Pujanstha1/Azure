@@ -1,0 +1,106 @@
+<mxfile host="Electron" agent="ChatGPT">
+  <diagram id="azure-hub-spoke-stage2" name="Stage 2 - Hub and Spoke">
+    <mxGraphModel dx="1478" dy="1103" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=28;fontStyle=1;fontColor=#172B4D;whiteSpace=wrap;" value="Stage 2 — Hub-and-Spoke with Global VNet Peering" vertex="1">
+          <mxGeometry height="48" width="1280" x="160" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=13;fontColor=#52606D;" value="Azure virtual network topology • private connectivity across regions" vertex="1">
+          <mxGeometry height="26" width="1000" x="300" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="hub" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F3F8FE;strokeColor=#0078D4;strokeWidth=3;fontColor=#005A9E;" value="" vertex="1">
+          <mxGeometry height="334" width="650" x="472" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="hub_header" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#0063B1;" value="HUB&amp;nbsp;&lt;div&gt;vnet-lab-01  |  East US  |  10.10.0.0/16&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52" width="630" x="485" y="154" as="geometry" />
+        </mxCell>
+        <mxCell id="bastion_subnet" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#FFF0CC;strokeColor=#D98B00;strokeWidth=2;fontColor=#6B4500;" value="" vertex="1">
+          <mxGeometry height="220" width="248" x="504" y="218" as="geometry" />
+        </mxCell>
+        <mxCell id="work_subnet" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fillColor=#DFF3E5;strokeColor=#239B56;strokeWidth=2;fontColor=#155D35;" value="" vertex="1">
+          <mxGeometry height="220" width="265" x="815" y="218" as="geometry" />
+        </mxCell>
+        <mxCell id="bastion_text" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontColor=#172B4D;whiteSpace=wrap;" value="&lt;b&gt;AzureBastionSubnet&lt;/b&gt;&lt;br&gt;10.10.0.0/26&lt;br&gt;&lt;br&gt;&lt;b&gt;Azure Bastion&lt;/b&gt;&lt;br&gt;Standard" vertex="1">
+          <mxGeometry height="110" width="225" x="519" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="work_text" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontColor=#172B4D;whiteSpace=wrap;" value="&lt;b&gt;snet-workload&lt;/b&gt;&lt;br&gt;10.10.1.0/24&lt;br&gt;&lt;br&gt;🖥 vm-private-01  ·  10.10.1.4&lt;br&gt;🖥 vm-private-02  ·  10.10.1.5" vertex="1">
+          <mxGeometry height="115" width="270" x="815" y="294" as="geometry" />
+        </mxCell>
+        <mxCell id="spoke_w" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF7F2;strokeColor=#C65911;strokeWidth=3;" value="" vertex="1">
+          <mxGeometry height="258" width="563" x="108" y="635" as="geometry" />
+        </mxCell>
+        <mxCell id="spoke_w_header" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=17;fontStyle=1;fontColor=#A8430B;" value="SPOKE&amp;nbsp;&lt;div&gt;West US 2  |  vnet-spoke-01  |  10.20.0.0/16&lt;/div&gt;" vertex="1">
+          <mxGeometry height="40" width="605" x="78" y="644" as="geometry" />
+        </mxCell>
+        <mxCell id="spoke_w_vm" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFE4D9;strokeColor=#C65911;strokeWidth=2;fontColor=#54220D;" value="" vertex="1">
+          <mxGeometry height="145" width="453" x="160" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="spoke_w_vm_text" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontColor=#172B4D;whiteSpace=wrap;" value="&lt;b&gt;vm-private-03&lt;/b&gt;&lt;br&gt;IP: 10.20.0.4&lt;br&gt;Windows Server 2025&lt;br&gt;&lt;font color=&quot;#A8430B&quot;&gt;No public IP&lt;/font&gt;" vertex="1">
+          <mxGeometry height="125" width="323" x="225" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="spoke_au" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#F7F4FF;strokeColor=#8052C7;strokeWidth=3;" value="" vertex="1">
+          <mxGeometry height="263" width="569" x="940" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="spoke_au_header" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=17;fontStyle=1;fontColor=#6237A6;" value="SPOKE&amp;nbsp; &amp;nbsp;&lt;div&gt;Australia East  |  vnet-spoke-03  |  10.40.0.0/16&lt;/div&gt;" vertex="1">
+          <mxGeometry height="56" width="605" x="918" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="spoke_au_vm" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#E9E0FF;strokeColor=#8052C7;strokeWidth=2;fontColor=#35205F;" value="" vertex="1">
+          <mxGeometry height="145" width="457" x="998" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="spoke_au_vm_text" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontColor=#172B4D;whiteSpace=wrap;" value="&lt;b&gt;vm-private-04&lt;/b&gt;&lt;br&gt;IP: 10.40.1.4&lt;br&gt;Subnet: snet-spoke-03 · 10.40.1.0/24&lt;br&gt;&lt;font color=&quot;#6237A6&quot;&gt;No public IP&lt;/font&gt;" vertex="1">
+          <mxGeometry height="125" width="390" x="1065" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="no_spoke_route" edge="1" parent="1" source="spoke_w" style="edgeStyle=none;html=1;strokeColor=#D92D20;strokeWidth=3;dashed=1;dashPattern=8 6;startArrow=none;endArrow=none;" target="spoke_au" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="no_route_label" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#FFFFFF;fontColor=#C92A20;fontSize=15;align=center;verticalAlign=middle;" value="&lt;b&gt;NO direct spoke-to-spoke route&lt;/b&gt;&lt;br&gt;VNet peering is non-transitive" vertex="1">
+          <mxGeometry height="52" width="259" x="676" y="658" as="geometry" />
+        </mxCell>
+        <mxCell id="no_route_x" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=38;fontStyle=1;fontColor=#D92D20;" value="✕" vertex="1">
+          <mxGeometry height="48" width="110" x="739" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="note" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=15;fontColor=#52606D;whiteSpace=wrap;" value="Bastion in the hub can reach each VM using its private IP. Azure Bastion Standard supports access to peered VNets." vertex="1">
+          <mxGeometry height="35" width="1240" x="180" y="910" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#52606D;" value="&lt;b&gt;Legend&lt;/b&gt;   &lt;font color=&quot;#0078D4&quot;&gt;━━&lt;/font&gt; Global VNet peering     &lt;font color=&quot;#D92D20&quot;&gt;┄ ┄ ✕&lt;/font&gt; No transitive spoke route" vertex="1">
+          <mxGeometry height="24" width="820" x="390" y="965" as="geometry" />
+        </mxCell>
+        <mxCell id="NcWEQNb3ycysCMdJN2OJ-1" parent="1" style="shape=image;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%228%22%20y%3D%229%22%20width%3D%2248%22%20height%3D%2216%22%20rx%3D%223%22%20fill%3D%22%2316864A%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2231%22%20width%3D%2248%22%20height%3D%2216%22%20rx%3D%223%22%20fill%3D%22%2316864A%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2253%22%20width%3D%2248%22%20height%3D%226%22%20rx%3D%222%22%20fill%3D%22%2316864A%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2217%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2239%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M25%2017h22M25%2039h22%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E;imageAspect=0;" value="" vertex="1">
+          <mxGeometry height="76" width="76" x="210" y="728" as="geometry" />
+        </mxCell>
+        <mxCell id="NcWEQNb3ycysCMdJN2OJ-2" parent="1" style="shape=image;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%228%22%20y%3D%229%22%20width%3D%2248%22%20height%3D%2216%22%20rx%3D%223%22%20fill%3D%22%2316864A%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2231%22%20width%3D%2248%22%20height%3D%2216%22%20rx%3D%223%22%20fill%3D%22%2316864A%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2253%22%20width%3D%2248%22%20height%3D%226%22%20rx%3D%222%22%20fill%3D%22%2316864A%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2217%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2239%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M25%2017h22M25%2039h22%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E;imageAspect=0;" value="" vertex="1">
+          <mxGeometry height="76" width="76" x="1029" y="734.5" as="geometry" />
+        </mxCell>
+        <mxCell id="NcWEQNb3ycysCMdJN2OJ-3" parent="1" style="shape=image;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%205%2055%2014v17c0%2015-9%2025-23%2031C18%2056%209%2046%209%2031V14z%22%20fill%3D%22%23E39A16%22%2F%3E%3Cpath%20d%3D%22M22%2029h20v17H22zM26%2020h12v9H26z%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M27%2034h10v12H27z%22%20fill%3D%22%23E39A16%22%2F%3E%3C%2Fsvg%3E;imageAspect=0;" value="" vertex="1">
+          <mxGeometry height="70" width="76" x="593.5" y="224" as="geometry" />
+        </mxCell>
+        <mxCell id="NcWEQNb3ycysCMdJN2OJ-4" parent="1" style="shape=image;image=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20x%3D%228%22%20y%3D%229%22%20width%3D%2248%22%20height%3D%2216%22%20rx%3D%223%22%20fill%3D%22%2316864A%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2231%22%20width%3D%2248%22%20height%3D%2216%22%20rx%3D%223%22%20fill%3D%22%2316864A%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2253%22%20width%3D%2248%22%20height%3D%226%22%20rx%3D%222%22%20fill%3D%22%2316864A%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2217%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2239%22%20r%3D%222.5%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M25%2017h22M25%2039h22%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E;imageAspect=0;" value="" vertex="1">
+          <mxGeometry height="76" width="76" x="912" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="NcWEQNb3ycysCMdJN2OJ-5" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=16;fontColor=#5E6C84;" value="rg-network-lab  •  East US  •  Azure resource group" vertex="1">
+          <mxGeometry height="28" width="760" x="420" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="NcWEQNb3ycysCMdJN2OJ-14" edge="1" parent="1" style="endArrow=classic;startArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=#0066CC;strokeWidth=3;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="399.09" y="630.16" as="sourcePoint" />
+            <mxPoint x="613.16" y="487.19" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NcWEQNb3ycysCMdJN2OJ-15" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=#0066CC;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;&lt;b&gt;Global VNet Peering&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="165" x="510" y="557" as="geometry" />
+        </mxCell>
+        <mxCell id="NcWEQNb3ycysCMdJN2OJ-18" edge="1" parent="1" style="endArrow=classic;startArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;strokeColor=#0066CC;strokeWidth=3;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1197.53" y="624.69" as="sourcePoint" />
+            <mxPoint x="992.84" y="485.63" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="NcWEQNb3ycysCMdJN2OJ-19" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontColor=#0066CC;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;&lt;b&gt;Global VNet Peering&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="30" width="165" x="926" y="557" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
