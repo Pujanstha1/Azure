@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#323130"/></marker></defs>
+<rect width="1200" height="520" fill="#FFFFFF"/>
+<text x="600.0" y="38" font-size="24" fill="#004E8C" text-anchor="middle" font-weight="bold">Lifecycle management: automate tiering and deletion</text>
+<line x1="60" y1="200" x2="1140" y2="200" stroke="#323130" stroke-width="4" marker-end="url(#arr)"/>
+<circle cx="80" cy="200" r="11" fill="#0078D4"/>
+<text x="80" y="170" font-size="14" fill="#0078D4" text-anchor="middle" font-weight="bold">Day 0</text>
+<text x="80" y="238" font-size="13" fill="#323130" text-anchor="middle">upload</text>
+<circle cx="330" cy="200" r="11" fill="#D86500"/>
+<text x="330" y="170" font-size="14" fill="#D86500" text-anchor="middle" font-weight="bold">Day 30</text>
+<text x="330" y="238" font-size="13" fill="#323130" text-anchor="middle">to Cool</text>
+<circle cx="580" cy="200" r="11" fill="#2B88D8"/>
+<text x="580" y="170" font-size="14" fill="#2B88D8" text-anchor="middle" font-weight="bold">Day 90</text>
+<text x="580" y="238" font-size="13" fill="#323130" text-anchor="middle">to Cold</text>
+<circle cx="830" cy="200" r="11" fill="#5C2D91"/>
+<text x="830" y="170" font-size="14" fill="#5C2D91" text-anchor="middle" font-weight="bold">Day 180</text>
+<text x="830" y="238" font-size="13" fill="#323130" text-anchor="middle">to Archive</text>
+<circle cx="1060" cy="200" r="11" fill="#C4262E"/>
+<text x="1060" y="170" font-size="14" fill="#C4262E" text-anchor="middle" font-weight="bold">Day 365</text>
+<text x="1060" y="238" font-size="13" fill="#323130" text-anchor="middle">delete</text>
+<rect x="94" y="270" width="222" height="50" rx="8" fill="#FDECEC" stroke="#D13438" stroke-width="2"/>
+<text x="205.0" y="302" font-size="16" fill="#D13438" text-anchor="middle" font-weight="bold">HOT</text>
+<rect x="344" y="270" width="222" height="50" rx="8" fill="#FFF1E0" stroke="#D86500" stroke-width="2"/>
+<text x="455.0" y="302" font-size="16" fill="#D86500" text-anchor="middle" font-weight="bold">COOL</text>
+<rect x="594" y="270" width="222" height="50" rx="8" fill="#E6F2FB" stroke="#2B88D8" stroke-width="2"/>
+<text x="705.0" y="302" font-size="16" fill="#2B88D8" text-anchor="middle" font-weight="bold">COLD</text>
+<rect x="844" y="270" width="202" height="50" rx="8" fill="#F1EAF8" stroke="#5C2D91" stroke-width="2"/>
+<text x="945.0" y="302" font-size="16" fill="#5C2D91" text-anchor="middle" font-weight="bold">ARCHIVE</text>
+<rect x="60" y="350" width="1080" height="140" rx="10" fill="#F3F3F3" stroke="#6B6B6B" stroke-width="1.5"/>
+<text x="80" y="378" font-size="14" fill="#004E8C" text-anchor="start" font-weight="bold">Policy sketch (rules are JSON, evaluated about once a day):</text>
+<text x="80" y="404" font-size="12.5" fill="#323130" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">filters: blobTypes=[blockBlob], prefixMatch=["logs/"]</text>
+<text x="80" y="428" font-size="12.5" fill="#323130" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">baseBlob: tierToCool 30 | tierToCold 90 | tierToArchive 180 | delete 365   (daysAfterModificationGreaterThan)</text>
+<text x="80" y="452" font-size="12.5" fill="#323130" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, monospace">Thresholds must increase. Early-deletion fees apply to Cool 30 / Cold 90 / Archive 180 days.</text>
+</svg>

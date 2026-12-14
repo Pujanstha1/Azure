@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#323130"/></marker></defs>
+<rect width="1200" height="680" fill="#FFFFFF"/>
+<text x="600.0" y="38" font-size="24" fill="#004E8C" text-anchor="middle" font-weight="bold">Defence in depth for a storage account</text>
+<rect x="60" y="70" width="1080" height="580" rx="14" fill="#F1EAF8" stroke="#5C2D91" stroke-width="2.5"/>
+<text x="84" y="100" font-size="17" fill="#5C2D91" text-anchor="start" font-weight="bold">Monitoring &amp; threat protection</text>
+<text x="84" y="122" font-size="12.5" fill="#323130" text-anchor="start">diagnostic logs | Azure Monitor alerts | Defender for Storage</text>
+<rect x="100" y="130" width="1000" height="480" rx="14" fill="#FFF1E0" stroke="#D86500" stroke-width="2.5"/>
+<text x="124" y="160" font-size="17" fill="#D86500" text-anchor="start" font-weight="bold">Network</text>
+<text x="124" y="182" font-size="12.5" fill="#323130" text-anchor="start">firewall | service endpoint | PRIVATE ENDPOINT | public access disabled</text>
+<rect x="140" y="190" width="920" height="380" rx="14" fill="#E6F2FB" stroke="#0078D4" stroke-width="2.5"/>
+<text x="164" y="220" font-size="17" fill="#0078D4" text-anchor="start" font-weight="bold">Identity &amp; access</text>
+<text x="164" y="242" font-size="12.5" fill="#323130" text-anchor="start">Entra ID + RBAC | managed identity | user-delegation SAS | disable shared key</text>
+<rect x="180" y="250" width="840" height="280" rx="14" fill="#E8F5E8" stroke="#107C10" stroke-width="2.5"/>
+<text x="204" y="280" font-size="17" fill="#107C10" text-anchor="start" font-weight="bold">Encryption</text>
+<text x="204" y="302" font-size="12.5" fill="#323130" text-anchor="start">at rest (SSE, optional CMK) | in transit (TLS 1.2+, HTTPS only)</text>
+<rect x="220" y="310" width="760" height="180" rx="14" fill="#FDECEC" stroke="#C4262E" stroke-width="2.5"/>
+<text x="244" y="340" font-size="17" fill="#C4262E" text-anchor="start" font-weight="bold">Data protection</text>
+<text x="244" y="362" font-size="12.5" fill="#323130" text-anchor="start">soft delete | versioning | snapshots | immutability | backup</text>
+<rect x="430" y="400" width="340" height="70" rx="10" fill="#FFFFFF" stroke="#004E8C" stroke-width="3"/>
+<text x="600" y="428" font-size="20" fill="#004E8C" text-anchor="middle" font-weight="bold">YOUR DATA</text>
+<text x="600" y="452" font-size="13" fill="#6B6B6B" text-anchor="middle">blobs | files | queues | tables</text>
+<text x="600" y="668" font-size="13" fill="#6B6B6B" text-anchor="middle">Each layer fails independently: assume any single layer can be misconfigured.</text>
+</svg>

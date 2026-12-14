@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#323130"/></marker></defs>
+<rect width="1200" height="720" fill="#FFFFFF"/>
+<text x="600.0" y="38" font-size="24" fill="#004E8C" text-anchor="middle" font-weight="bold">Private endpoint architecture (private access only)</text>
+<rect x="40" y="80" width="700" height="560" rx="14" fill="#FAFCFF" stroke="#0078D4" stroke-width="3"/>
+<text x="60" y="108" font-size="15" fill="#0078D4" text-anchor="start" font-weight="bold">VNet 10.0.0.0/16  (hub, spoke, or a single VNet)</text>
+<rect x="70" y="130" width="300" height="190" rx="10" fill="#E6F2FB" stroke="#0078D4" stroke-width="1.5"/>
+<text x="220" y="156" font-size="13" fill="#0078D4" text-anchor="middle" font-weight="bold">Workload subnet 10.0.1.0/24</text>
+<rect x="110" y="176" width="220" height="110" rx="10" fill="#FFFFFF" stroke="#0078D4" stroke-width="2"/>
+<text x="220.0" y="202" font-size="15" fill="#0078D4" text-anchor="middle" font-weight="bold">VM / App</text>
+<text x="220.0" y="226" font-size="13" fill="#323130" text-anchor="middle">no public IP</text>
+<text x="220.0" y="245" font-size="13" fill="#323130" text-anchor="middle">managed identity</text>
+<text x="220.0" y="264" font-size="13" fill="#323130" text-anchor="middle">(Storage Blob Data role)</text>
+<rect x="410" y="130" width="300" height="190" rx="10" fill="#FFF1E0" stroke="#D86500" stroke-width="1.5"/>
+<text x="560" y="156" font-size="13" fill="#D86500" text-anchor="middle" font-weight="bold">Private endpoint subnet 10.0.2.0/24</text>
+<rect x="450" y="176" width="220" height="110" rx="10" fill="#FFFFFF" stroke="#D86500" stroke-width="2"/>
+<text x="560.0" y="202" font-size="15" fill="#D86500" text-anchor="middle" font-weight="bold">Private endpoint NIC</text>
+<text x="560.0" y="226" font-size="13" fill="#323130" text-anchor="middle">10.0.2.4</text>
+<text x="560.0" y="245" font-size="13" fill="#323130" text-anchor="middle">sub-resource: blob</text>
+<rect x="70" y="350" width="640" height="160" rx="10" fill="#F1EAF8" stroke="#5C2D91" stroke-width="1.5"/>
+<text x="390" y="378" font-size="14" fill="#5C2D91" text-anchor="middle" font-weight="bold">Private DNS zone: privatelink.blob.core.windows.net</text>
+<text x="390" y="406" font-size="13" fill="#323130" text-anchor="middle">A record:  myacct  -&gt;  10.0.2.4</text>
+<text x="390" y="430" font-size="13" fill="#323130" text-anchor="middle">Linked to the VNet (and to hub / spokes that need it)</text>
+<text x="390" y="478" font-size="11.5" fill="#6B6B6B" text-anchor="middle">Client lookup: myacct.blob.core.windows.net -&gt; CNAME -&gt; myacct.privatelink.blob... -&gt; 10.0.2.4</text>
+<line x1="330" y1="231" x2="448" y2="231" stroke="#D86500" stroke-width="3" marker-end="url(#arr)"/>
+<circle cx="389" cy="216" r="13" fill="#D86500"/>
+<text x="389" y="221" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="bold">2</text>
+<line x1="220" y1="288" x2="220" y2="348" stroke="#5C2D91" stroke-width="3" marker-end="url(#arr)" stroke-dasharray="6 4"/>
+<circle cx="244" cy="320" r="13" fill="#5C2D91"/>
+<text x="244" y="325" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="bold">1</text>
+<rect x="800" y="130" width="360" height="250" rx="14" fill="#E8F5E8" stroke="#107C10" stroke-width="3"/>
+<text x="980" y="164" font-size="18" fill="#107C10" text-anchor="middle" font-weight="bold">Storage account</text>
+<text x="980" y="196" font-size="13" fill="#323130" text-anchor="middle">Public network access: Disabled</text>
+<text x="980" y="220" font-size="13" fill="#323130" text-anchor="middle">(or firewall: selected networks)</text>
+<text x="980" y="244" font-size="13" fill="#323130" text-anchor="middle"></text>
+<text x="980" y="268" font-size="13" fill="#323130" text-anchor="middle">Shared key access: Disabled</text>
+<text x="980" y="292" font-size="13" fill="#323130" text-anchor="middle">Anonymous blob access: Disabled</text>
+<line x1="672" y1="231" x2="798" y2="231" stroke="#107C10" stroke-width="3.5" marker-end="url(#arr)"/>
+<circle cx="735" cy="216" r="13" fill="#107C10"/>
+<text x="735" y="221" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="bold">3</text>
+<text x="735" y="258" font-size="12" fill="#107C10" text-anchor="middle" font-weight="bold">Private Link</text>
+<rect x="800" y="430" width="360" height="90" rx="12" fill="#FDECEC" stroke="#C4262E" stroke-width="2"/>
+<text x="980" y="462" font-size="16" fill="#C4262E" text-anchor="middle" font-weight="bold">Internet client</text>
+<text x="980" y="488" font-size="13" fill="#323130" text-anchor="middle">403 / connection refused</text>
+<line x1="980" y1="428" x2="980" y2="384" stroke="#C4262E" stroke-width="3" marker-end="url(#arr)" stroke-dasharray="7 5"/>
+<text x="1000" y="408" font-size="12" fill="#C4262E" text-anchor="start" font-weight="bold">blocked</text>
+<rect x="800" y="550" width="360" height="90" rx="12" fill="#E6F2FB" stroke="#0078D4" stroke-width="2"/>
+<text x="980" y="582" font-size="16" fill="#0078D4" text-anchor="middle" font-weight="bold">On-premises / VPN</text>
+<text x="980" y="606" font-size="13" fill="#323130" text-anchor="middle">needs DNS forwarding to Azure</text>
+<text x="980" y="626" font-size="13" fill="#323130" text-anchor="middle">(otherwise resolves the public IP)</text>
+<rect x="40" y="660" width="1120" height="44" rx="8" fill="#F3F3F3" stroke="#6B6B6B" stroke-width="1"/>
+<text x="600" y="688" font-size="13" fill="#323130" text-anchor="middle">1 name lookup via private DNS    2 traffic to the private IP    3 Private Link carries it to the storage service</text>
+</svg>

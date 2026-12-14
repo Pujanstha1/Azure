@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#323130"/></marker></defs>
+<rect width="1200" height="560" fill="#FFFFFF"/>
+<text x="600.0" y="38" font-size="24" fill="#004E8C" text-anchor="middle" font-weight="bold">Blob access tiers: trade storage cost against access cost</text>
+<rect x="50" y="80" width="255" height="330" rx="12" fill="#FDECEC" stroke="#D13438" stroke-width="3"/>
+<text x="177" y="120" font-size="26" fill="#D13438" text-anchor="middle" font-weight="bold">HOT</text>
+<text x="177" y="148" font-size="14" fill="#D13438" text-anchor="middle" font-weight="bold">online</text>
+<text x="177" y="190" font-size="14" fill="#323130" text-anchor="middle">everyday data</text>
+<text x="177" y="216" font-size="14" fill="#323130" text-anchor="middle"></text>
+<text x="177" y="242" font-size="14" fill="#323130" text-anchor="middle">no minimum stay</text>
+<text x="177" y="268" font-size="14" fill="#323130" text-anchor="middle"></text>
+<text x="177" y="294" font-size="14" fill="#323130" text-anchor="middle">highest $/GB stored</text>
+<text x="177" y="320" font-size="14" fill="#323130" text-anchor="middle">lowest access cost</text>
+<line x1="308" y1="245" x2="330" y2="245" stroke="#323130" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="335" y="80" width="255" height="330" rx="12" fill="#FFF1E0" stroke="#D86500" stroke-width="3"/>
+<text x="462" y="120" font-size="26" fill="#D86500" text-anchor="middle" font-weight="bold">COOL</text>
+<text x="462" y="148" font-size="14" fill="#D86500" text-anchor="middle" font-weight="bold">online</text>
+<text x="462" y="190" font-size="14" fill="#323130" text-anchor="middle">infrequent access</text>
+<text x="462" y="216" font-size="14" fill="#323130" text-anchor="middle"></text>
+<text x="462" y="242" font-size="14" fill="#323130" text-anchor="middle">min 30 days</text>
+<text x="462" y="268" font-size="14" fill="#323130" text-anchor="middle"></text>
+<text x="462" y="294" font-size="14" fill="#323130" text-anchor="middle">lower $/GB</text>
+<text x="462" y="320" font-size="14" fill="#323130" text-anchor="middle">higher access cost</text>
+<line x1="593" y1="245" x2="615" y2="245" stroke="#323130" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="620" y="80" width="255" height="330" rx="12" fill="#E6F2FB" stroke="#2B88D8" stroke-width="3"/>
+<text x="747" y="120" font-size="26" fill="#2B88D8" text-anchor="middle" font-weight="bold">COLD</text>
+<text x="747" y="148" font-size="14" fill="#2B88D8" text-anchor="middle" font-weight="bold">online</text>
+<text x="747" y="190" font-size="14" fill="#323130" text-anchor="middle">rare access</text>
+<text x="747" y="216" font-size="14" fill="#323130" text-anchor="middle"></text>
+<text x="747" y="242" font-size="14" fill="#323130" text-anchor="middle">min 90 days</text>
+<text x="747" y="268" font-size="14" fill="#323130" text-anchor="middle"></text>
+<text x="747" y="294" font-size="14" fill="#323130" text-anchor="middle">lower again</text>
+<text x="747" y="320" font-size="14" fill="#323130" text-anchor="middle">higher access cost</text>
+<line x1="878" y1="245" x2="900" y2="245" stroke="#323130" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="905" y="80" width="255" height="330" rx="12" fill="#F1EAF8" stroke="#5C2D91" stroke-width="3"/>
+<text x="1032" y="120" font-size="26" fill="#5C2D91" text-anchor="middle" font-weight="bold">ARCHIVE</text>
+<text x="1032" y="148" font-size="14" fill="#5C2D91" text-anchor="middle" font-weight="bold">OFFLINE</text>
+<text x="1032" y="190" font-size="14" fill="#323130" text-anchor="middle">long-term retention</text>
+<text x="1032" y="216" font-size="14" fill="#323130" text-anchor="middle"></text>
+<text x="1032" y="242" font-size="14" fill="#323130" text-anchor="middle">min 180 days</text>
+<text x="1032" y="268" font-size="14" fill="#323130" text-anchor="middle"></text>
+<text x="1032" y="294" font-size="14" fill="#323130" text-anchor="middle">lowest $/GB</text>
+<text x="1032" y="320" font-size="14" fill="#323130" text-anchor="middle">rehydrate: hours</text>
+<line x1="60" y1="450" x2="1140" y2="450" stroke="#0078D4" stroke-width="4" marker-end="url(#arr)"/>
+<text x="60" y="440" font-size="14" fill="#C4262E" text-anchor="start" font-weight="bold">Storage cost per GB: HIGH</text>
+<text x="1140" y="440" font-size="14" fill="#107C10" text-anchor="end" font-weight="bold">LOW</text>
+<line x1="1140" y1="490" x2="60" y2="490" stroke="#D86500" stroke-width="4" marker-end="url(#arr)"/>
+<text x="1140" y="480" font-size="14" fill="#C4262E" text-anchor="end" font-weight="bold">Access / transaction cost: HIGH</text>
+<text x="60" y="480" font-size="14" fill="#107C10" text-anchor="start" font-weight="bold">LOW</text>
+<text x="600" y="535" font-size="13" fill="#6B6B6B" text-anchor="middle">Account default can be Hot or Cool. Cold and Archive are set per blob (manually or by lifecycle policy).</text>
+</svg>

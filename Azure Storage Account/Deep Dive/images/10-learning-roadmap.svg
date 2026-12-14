@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#323130"/></marker></defs>
+<rect width="1200" height="520" fill="#FFFFFF"/>
+<text x="600.0" y="38" font-size="24" fill="#004E8C" text-anchor="middle" font-weight="bold">Learning roadmap: 12 labs from account basics to a secure platform</text>
+<polygon points="30,110 190,110 215,210 190,310 30,310 55,210" fill="#E6F2FB" stroke="#0078D4" stroke-width="2.5"/>
+<text x="125" y="150" font-size="14" fill="#0078D4" text-anchor="middle" font-weight="bold">1  Foundations</text>
+<text x="125" y="174" font-size="12" fill="#6B6B6B" text-anchor="middle">Labs 1-2</text>
+<text x="125" y="215" font-size="12" fill="#323130" text-anchor="middle">accounts, endpoints</text>
+<text x="125" y="237" font-size="12" fill="#323130" text-anchor="middle">redundancy, tiers</text>
+<text x="125" y="259" font-size="12" fill="#323130" text-anchor="middle">blob basics</text>
+<polygon points="220,110 380,110 405,210 380,310 220,310 245,210" fill="#E8F5E8" stroke="#107C10" stroke-width="2.5"/>
+<text x="315" y="150" font-size="14" fill="#107C10" text-anchor="middle" font-weight="bold">2  Access</text>
+<text x="315" y="174" font-size="12" fill="#6B6B6B" text-anchor="middle">Lab 3</text>
+<text x="315" y="215" font-size="12" fill="#323130" text-anchor="middle">RBAC, SAS</text>
+<text x="315" y="237" font-size="12" fill="#323130" text-anchor="middle">disable shared key</text>
+<text x="315" y="259" font-size="12" fill="#323130" text-anchor="middle">least privilege</text>
+<polygon points="410,110 570,110 595,210 570,310 410,310 435,210" fill="#FFF1E0" stroke="#D86500" stroke-width="2.5"/>
+<text x="505" y="150" font-size="14" fill="#D86500" text-anchor="middle" font-weight="bold">3  Cost + Protect</text>
+<text x="505" y="174" font-size="12" fill="#6B6B6B" text-anchor="middle">Labs 4-5</text>
+<text x="505" y="215" font-size="12" fill="#323130" text-anchor="middle">lifecycle rules</text>
+<text x="505" y="237" font-size="12" fill="#323130" text-anchor="middle">soft delete, versions</text>
+<text x="505" y="259" font-size="12" fill="#323130" text-anchor="middle">restore</text>
+<polygon points="600,110 760,110 785,210 760,310 600,310 625,210" fill="#F1EAF8" stroke="#5C2D91" stroke-width="2.5"/>
+<text x="695" y="150" font-size="14" fill="#5C2D91" text-anchor="middle" font-weight="bold">4  Services</text>
+<text x="695" y="174" font-size="12" fill="#6B6B6B" text-anchor="middle">Labs 6-8</text>
+<text x="695" y="215" font-size="12" fill="#323130" text-anchor="middle">static website</text>
+<text x="695" y="237" font-size="12" fill="#323130" text-anchor="middle">Azure Files</text>
+<text x="695" y="259" font-size="12" fill="#323130" text-anchor="middle">queues + tables</text>
+<polygon points="790,110 950,110 975,210 950,310 790,310 815,210" fill="#FDECEC" stroke="#C4262E" stroke-width="2.5"/>
+<text x="885" y="150" font-size="14" fill="#C4262E" text-anchor="middle" font-weight="bold">5  Enterprise</text>
+<text x="885" y="174" font-size="12" fill="#6B6B6B" text-anchor="middle">Labs 9-11</text>
+<text x="885" y="215" font-size="12" fill="#323130" text-anchor="middle">private endpoint</text>
+<text x="885" y="237" font-size="12" fill="#323130" text-anchor="middle">monitoring</text>
+<text x="885" y="259" font-size="12" fill="#323130" text-anchor="middle">geo + replication</text>
+<polygon points="980,110 1140,110 1165,210 1140,310 980,310 1005,210" fill="#DCEAF7" stroke="#004E8C" stroke-width="2.5"/>
+<text x="1075" y="150" font-size="14" fill="#004E8C" text-anchor="middle" font-weight="bold">6  Capstone</text>
+<text x="1075" y="174" font-size="12" fill="#6B6B6B" text-anchor="middle">Lab 12</text>
+<text x="1075" y="215" font-size="12" fill="#323130" text-anchor="middle">IaC build</text>
+<text x="1075" y="237" font-size="12" fill="#323130" text-anchor="middle">prove it works</text>
+<text x="1075" y="259" font-size="12" fill="#323130" text-anchor="middle">publish to GitHub</text>
+<rect x="60" y="350" width="1080" height="130" rx="10" fill="#F3F3F3" stroke="#6B6B6B" stroke-width="1.5"/>
+<text x="80" y="380" font-size="15" fill="#004E8C" text-anchor="start" font-weight="bold">How to work through it</text>
+<text x="80" y="406" font-size="13" fill="#323130" text-anchor="start">Read the concept, run the lab, answer the check questions, then tick the verification list.</text>
+<text x="80" y="430" font-size="13" fill="#323130" text-anchor="start">Keep one resource group. Delete it at the end of every session unless you are mid-lab.</text>
+<text x="80" y="454" font-size="13" fill="#323130" text-anchor="start">Screenshot each verification step: these become your GitHub portfolio evidence.</text>
+</svg>

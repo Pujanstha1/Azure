@@ -1,0 +1,151 @@
+<mxfile host="Electron" agent="Claude">
+  <diagram id="azure-hub-spoke-nat" name="Azure Hub-Spoke NAT Architecture">
+    <mxGraphModel dx="2020" dy="1508" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2020" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=39;fontStyle=1;fontColor=#201F1E;" value="Azure Hub-and-Spoke Network with NAT Gateway" vertex="1">
+          <mxGeometry height="40" width="1300" x="30" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontColor=#605E5C;" value="Australia East  |  Private Windows workloads  |  Bastion administration  |  Spoke outbound SNAT" vertex="1">
+          <mxGeometry height="26" width="1500" x="32" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="region" parent="1" style="rounded=1;arcSize=1;fillColor=#FAFAFA;strokeColor=#0078D4;strokeWidth=2;dashed=1;verticalAlign=top;align=left;spacingLeft=14;spacingTop=8;fontStyle=1;fontSize=14;fontColor=#0078D4;html=1;" value="AZURE  •  AUSTRALIA EAST" vertex="1">
+          <mxGeometry height="750" width="1540" x="230" y="136" as="geometry" />
+        </mxCell>
+        <mxCell id="client" parent="1" style="rounded=1;arcSize=8;fillColor=#F3F2F1;strokeColor=#8A8886;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=12;spacingRight=8;fontSize=12;fontColor=#323130;html=1;whiteSpace=wrap;shadow=0;" value="&lt;b&gt;Administrator workstation&lt;/b&gt;&lt;br&gt;Browser / RDP client" vertex="1">
+          <mxGeometry height="100" width="160" x="25" y="291" as="geometry" />
+        </mxCell>
+        <mxCell id="bastionpip" parent="1" style="rounded=1;arcSize=8;fillColor=#FFF4CE;strokeColor=#C19C00;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=66;spacingRight=8;fontSize=11;fontColor=#323130;html=1;whiteSpace=wrap;shadow=0;" value="&lt;b&gt;Bastion public IP&lt;/b&gt;&lt;br&gt;pip-bastion-aue-01&lt;br&gt;&lt;b&gt;20.70.247.175&lt;/b&gt;&lt;br&gt;Standard • Static • IPv4" vertex="1">
+          <mxGeometry height="100" width="190" x="250" y="291" as="geometry" />
+        </mxCell>
+        <mxCell id="bastionpip_ico" parent="1" style="aspect=fixed;html=1;image;imageAspect=0;image=img/lib/azure2/networking/Public_IP_Addresses.svg;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="264" y="305" as="geometry" />
+        </mxCell>
+        <mxCell id="hub" parent="1" style="rounded=1;arcSize=2;fillColor=#EFF6FC;strokeColor=#0078D4;strokeWidth=2.5;verticalAlign=top;align=left;spacingLeft=58;spacingTop=10;fontSize=14;fontColor=#004578;html=1;whiteSpace=wrap;" value="&lt;b&gt;HUB VNET — vnet-hub-aue-01&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:12px;font-weight:normal&#39;&gt;Address space: 10.10.0.0/16&lt;/span&gt;" vertex="1">
+          <mxGeometry height="680" width="440" x="470" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="hub_ico" parent="1" style="aspect=fixed;html=1;image;imageAspect=0;image=img/lib/azure2/networking/Virtual_Networks.svg;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="484" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="bastionsub" parent="1" style="rounded=1;arcSize=3;fillColor=#FFFFFF;strokeColor=#71AFE5;strokeWidth=1.5;dashed=1;verticalAlign=top;align=left;spacingLeft=40;spacingTop=6;fontSize=12;fontColor=#004578;html=1;whiteSpace=wrap;" value="&lt;b&gt;AzureBastionSubnet&lt;/b&gt;&lt;br&gt;10.10.0.0/26" vertex="1">
+          <mxGeometry height="170" width="400" x="490" y="236" as="geometry" />
+        </mxCell>
+        <mxCell id="bastionsub_ico" parent="1" style="aspect=fixed;html=1;image;imageAspect=0;image=img/lib/azure2/networking/Subnet.svg;" value="" vertex="1">
+          <mxGeometry height="26" width="26" x="500" y="244" as="geometry" />
+        </mxCell>
+        <mxCell id="bastion" parent="1" style="rounded=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#0078D4;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=66;spacingRight=8;fontSize=12;fontColor=#323130;html=1;whiteSpace=wrap;shadow=0;" value="&lt;b&gt;Azure Bastion — Basic&lt;/b&gt;&lt;br&gt;Managed browser-based access&lt;br&gt;Inbound client session: HTTPS/TLS 443" vertex="1">
+          <mxGeometry height="100" width="320" x="530" y="291" as="geometry" />
+        </mxCell>
+        <mxCell id="bastion_ico" parent="1" style="aspect=fixed;html=1;image;imageAspect=0;image=img/lib/azure2/networking/Bastions.svg;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="544" y="305" as="geometry" />
+        </mxCell>
+        <mxCell id="mgmtsub" parent="1" style="rounded=1;arcSize=3;fillColor=#FFFFFF;strokeColor=#71AFE5;strokeWidth=1.5;dashed=1;verticalAlign=top;align=left;spacingLeft=40;spacingTop=6;fontSize=12;fontColor=#004578;html=1;whiteSpace=wrap;" value="&lt;b&gt;snet-management&lt;/b&gt;&lt;br&gt;10.10.1.0/24" vertex="1">
+          <mxGeometry height="390" width="400" x="490" y="446" as="geometry" />
+        </mxCell>
+        <mxCell id="mgmtsub_ico" parent="1" style="aspect=fixed;html=1;image;imageAspect=0;image=img/lib/azure2/networking/Subnet.svg;" value="" vertex="1">
+          <mxGeometry height="26" width="26" x="500" y="454" as="geometry" />
+        </mxCell>
+        <mxCell id="hubvm" parent="1" style="rounded=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#0078D4;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=66;spacingRight=8;fontSize=12;fontColor=#323130;html=1;whiteSpace=wrap;shadow=0;" value="&lt;b&gt;vm-hub-management-01&lt;/b&gt;&lt;br&gt;Windows Server 2025 Datacenter: Azure Edition&lt;br&gt;Private IP: &lt;b&gt;10.10.1.4&lt;/b&gt;&lt;br&gt;No public IP" vertex="1">
+          <mxGeometry height="120" width="320" x="530" y="506" as="geometry" />
+        </mxCell>
+        <mxCell id="hubvm_ico" parent="1" style="aspect=fixed;html=1;image;imageAspect=0;image=img/lib/azure2/compute/Virtual_Machine.svg;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="544" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="hubnsg" parent="1" style="rounded=1;arcSize=8;fillColor=#F3F9FD;strokeColor=#71AFE5;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=66;spacingRight=8;fontSize=12;fontColor=#323130;html=1;whiteSpace=wrap;shadow=0;" value="&lt;b&gt;NIC-level NSG&lt;/b&gt;&lt;br&gt;vm-hub-management-01-nsg&lt;br&gt;Subnet-level NSG: None" vertex="1">
+          <mxGeometry height="100" width="320" x="530" y="671" as="geometry" />
+        </mxCell>
+        <mxCell id="hubnsg_ico" parent="1" style="aspect=fixed;html=1;image;imageAspect=0;image=img/lib/azure2/networking/Network_Security_Groups.svg;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="544" y="685" as="geometry" />
+        </mxCell>
+        <mxCell id="spoke" parent="1" style="rounded=1;arcSize=2;fillColor=#F1F9F1;strokeColor=#107C10;strokeWidth=2.5;verticalAlign=top;align=left;spacingLeft=58;spacingTop=10;fontSize=14;fontColor=#094509;html=1;whiteSpace=wrap;" value="&lt;b&gt;SPOKE VNET — vnet-spoke-aue-01&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:12px;font-weight:normal&#39;&gt;Address space: 10.20.0.0/16&lt;/span&gt;" vertex="1">
+          <mxGeometry height="680" width="440" x="1090" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="spoke_ico" parent="1" style="aspect=fixed;html=1;image;imageAspect=0;image=img/lib/azure2/networking/Virtual_Networks.svg;" value="" vertex="1">
+          <mxGeometry height="36" width="36" x="1104" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="worksub" parent="1" style="rounded=1;arcSize=3;fillColor=#FFFFFF;strokeColor=#7CC27C;strokeWidth=1.5;dashed=1;verticalAlign=top;align=left;spacingLeft=40;spacingTop=6;fontSize=12;fontColor=#094509;html=1;whiteSpace=wrap;" value="&lt;b&gt;snet-workload&lt;/b&gt;&lt;br&gt;10.20.1.0/24" vertex="1">
+          <mxGeometry height="600" width="400" x="1110" y="236" as="geometry" />
+        </mxCell>
+        <mxCell id="worksub_ico" parent="1" style="aspect=fixed;html=1;image;imageAspect=0;image=img/lib/azure2/networking/Subnet.svg;" value="" vertex="1">
+          <mxGeometry height="26" width="26" x="1120" y="244" as="geometry" />
+        </mxCell>
+        <mxCell id="nat" parent="1" style="rounded=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#107C10;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=66;spacingRight=8;fontSize=12;fontColor=#323130;html=1;whiteSpace=wrap;shadow=0;" value="&lt;b&gt;Azure NAT Gateway&lt;/b&gt;&lt;br&gt;nat-spoke-aue-01&lt;br&gt;SKU: StandardV2&lt;br&gt;Associated with snet-workload" vertex="1">
+          <mxGeometry height="110" width="320" x="1150" y="291" as="geometry" />
+        </mxCell>
+        <mxCell id="nat_ico" parent="1" style="aspect=fixed;html=1;image;imageAspect=0;image=img/lib/azure2/networking/NAT.svg;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="1164" y="305" as="geometry" />
+        </mxCell>
+        <mxCell id="spokevm" parent="1" style="rounded=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#107C10;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=66;spacingRight=8;fontSize=12;fontColor=#323130;html=1;whiteSpace=wrap;shadow=0;" value="&lt;b&gt;vm-spoke-workload-01&lt;/b&gt;&lt;br&gt;Windows Server 2025 Datacenter: Azure Edition&lt;br&gt;Private IP: &lt;b&gt;10.20.1.4&lt;/b&gt;&lt;br&gt;No public IP" vertex="1">
+          <mxGeometry height="120" width="320" x="1150" y="506" as="geometry" />
+        </mxCell>
+        <mxCell id="spokevm_ico" parent="1" style="aspect=fixed;html=1;image;imageAspect=0;image=img/lib/azure2/compute/Virtual_Machine.svg;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="1164" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="spokensg" parent="1" style="rounded=1;arcSize=8;fillColor=#F5FBF5;strokeColor=#7CC27C;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=66;spacingRight=8;fontSize=12;fontColor=#323130;html=1;whiteSpace=wrap;shadow=0;" value="&lt;b&gt;NIC-level NSG&lt;/b&gt;&lt;br&gt;vm-spoke-workload-01-nsg&lt;br&gt;Custom inbound rule: Allow TCP 3389&lt;br&gt;Source: 10.10.1.4/32&lt;br&gt;Destination: 10.20.1.4/32&lt;br&gt;Subnet-level NSG: None" vertex="1">
+          <mxGeometry height="150" width="320" x="1150" y="666" as="geometry" />
+        </mxCell>
+        <mxCell id="spokensg_ico" parent="1" style="aspect=fixed;html=1;image;imageAspect=0;image=img/lib/azure2/networking/Network_Security_Groups.svg;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="1164" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="natpip" parent="1" style="rounded=1;arcSize=8;fillColor=#FFF4CE;strokeColor=#C19C00;strokeWidth=1.5;align=left;verticalAlign=middle;spacingLeft=66;spacingRight=8;fontSize=11;fontColor=#323130;html=1;whiteSpace=wrap;shadow=0;" value="&lt;b&gt;NAT public IP&lt;/b&gt;&lt;br&gt;pip-nat-spoke-aue-01&lt;br&gt;&lt;b&gt;68.218.144.148&lt;/b&gt;&lt;br&gt;StandardV2 • Regional • IPv4" vertex="1">
+          <mxGeometry height="110" width="190" x="1560" y="291" as="geometry" />
+        </mxCell>
+        <mxCell id="natpip_ico" parent="1" style="aspect=fixed;html=1;image;imageAspect=0;image=img/lib/azure2/networking/Public_IP_Addresses.svg;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="1574" y="305" as="geometry" />
+        </mxCell>
+        <mxCell id="internet" parent="1" style="shape=image;fillColor=#F3F2F1;strokeColor=#8A8886;strokeWidth=2;fontSize=14;fontColor=#323130;html=1;labelBackgroundColor=default;verticalAlign=top;verticalLabelPosition=bottom;aspect=fixed;perimeter=ellipsePerimeter;shadow=0;dashed=0;spacingTop=3;image=img/lib/active_directory/internet_cloud.svg;points=[[0.522,0,0],[0.57,1,0],[0,0.562,0],[1,0.556,0],[0.905,0.274,0],[0.917,0.785,0],[0.1,0.872,0],[0.14,0.151,0]];labelPerimeter=1;" value="&lt;b&gt;INTERNET&lt;/b&gt;" vertex="1">
+          <mxGeometry height="110" width="140" x="1840" y="291" as="geometry" />
+        </mxCell>
+        <mxCell id="peerline" edge="1" parent="1" style="html=1;strokeWidth=4;strokeColor=#8764B8;dashed=1;startArrow=block;endArrow=block;startFill=1;endFill=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="910" y="656" as="sourcePoint" />
+            <mxPoint x="1090" y="656" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="peerlabel" parent="1" style="rounded=1;arcSize=6;fillColor=#F4F0FA;strokeColor=#8764B8;strokeWidth=1.5;fontSize=11;fontColor=#3B2A5C;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;spacing=4;" value="&lt;b&gt;VNet peering&lt;/b&gt;&lt;br&gt;peer-hub-to-spoke:&lt;br&gt;Connected&lt;br&gt;peer-spoke-to-hub:&lt;br&gt;Connected&lt;br&gt;System route&lt;br&gt;Next hop: VirtualNetworkPeering&lt;br&gt;Address spaces do not overlap" vertex="1">
+          <mxGeometry height="170" width="160" x="920" y="671" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" edge="1" parent="1" source="client" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeWidth=3;strokeColor=#0078D4;endArrow=block;endFill=1;fontSize=12;fontStyle=1;fontColor=#FFFFFF;labelBackgroundColor=#0078D4;labelBorderColor=#0078D4;spacing=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="bastionpip" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" edge="1" parent="1" source="bastionpip" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeWidth=3;strokeColor=#0078D4;endArrow=block;endFill=1;fontSize=12;fontStyle=1;fontColor=#FFFFFF;labelBackgroundColor=#0078D4;labelBorderColor=#0078D4;spacing=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="bastion" value="2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" edge="1" parent="1" source="bastion" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeWidth=3;strokeColor=#0078D4;endArrow=block;endFill=1;fontSize=12;fontStyle=1;fontColor=#FFFFFF;labelBackgroundColor=#0078D4;labelBorderColor=#0078D4;spacing=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="hubvm" value="3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a4" edge="1" parent="1" source="hubvm" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeWidth=3;strokeColor=#0078D4;endArrow=block;endFill=1;fontSize=12;fontStyle=1;fontColor=#FFFFFF;labelBackgroundColor=#0078D4;labelBorderColor=#0078D4;spacing=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="spokevm" value="4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" edge="1" parent="1" source="spokevm" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeWidth=3;strokeColor=#107C10;endArrow=block;endFill=1;fontSize=12;fontStyle=1;fontColor=#FFFFFF;labelBackgroundColor=#107C10;labelBorderColor=#107C10;spacing=2;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="nat" value="5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" edge="1" parent="1" source="nat" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeWidth=3;strokeColor=#107C10;endArrow=block;endFill=1;fontSize=12;fontStyle=1;fontColor=#FFFFFF;labelBackgroundColor=#107C10;labelBorderColor=#107C10;spacing=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="natpip" value="6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" edge="1" parent="1" source="natpip" style="edgeStyle=orthogonalEdgeStyle;html=1;rounded=0;strokeWidth=3;strokeColor=#107C10;endArrow=block;endFill=1;fontSize=12;fontStyle=1;fontColor=#FFFFFF;labelBackgroundColor=#107C10;labelBorderColor=#107C10;spacing=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="internet" value="7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="att0" edge="1" parent="1" source="hubnsg" style="html=1;endArrow=none;dashed=1;dashPattern=2 3;strokeWidth=2;strokeColor=#A19F9D;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="hubvm" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="att1" edge="1" parent="1" source="spokensg" style="html=1;endArrow=none;dashed=1;dashPattern=2 3;strokeWidth=2;strokeColor=#A19F9D;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="spokevm" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="rounded=1;arcSize=3;fillColor=#FFFFFF;strokeColor=#C8C6C4;strokeWidth=1.5;align=left;verticalAlign=top;spacing=14;spacingTop=10;fontSize=12;fontColor=#323130;html=1;whiteSpace=wrap;" value="&lt;b style=&#39;font-size:13px&#39;&gt;TRAFFIC FLOW KEY&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;font color=&#39;#0078D4&#39;&gt;&lt;b&gt;Management access (blue)&lt;/b&gt;&lt;/font&gt;&lt;br&gt;1  Admin workstation → Bastion public IP, HTTPS/TLS 443&lt;br&gt;2  Public IP → Azure Bastion service session&lt;br&gt;3  Bastion → vm-hub-management-01, RDP 3389 (private)&lt;br&gt;4  Hub VM → Spoke VM, RDP 3389 via VNet peering&lt;br&gt;&lt;br&gt;&lt;font color=&#39;#107C10&#39;&gt;&lt;b&gt;Spoke outbound (green)&lt;/b&gt;&lt;/font&gt;&lt;br&gt;5  Spoke VM → NAT Gateway (subnet NAT association)&lt;br&gt;6  SNAT to 68.218.144.148&lt;br&gt;7  Outbound to Internet&lt;br&gt;&lt;br&gt;&lt;font color=&#39;#8764B8&#39;&gt;&lt;b&gt;┄┄ VNet peering relationship (purple)&lt;/b&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="265" width="440" x="230" y="916" as="geometry" />
+        </mxCell>
+        <mxCell id="security" parent="1" style="rounded=1;arcSize=3;fillColor=#FFFFFF;strokeColor=#C8C6C4;strokeWidth=1.5;align=left;verticalAlign=top;spacing=14;spacingTop=10;fontSize=12;fontColor=#323130;html=1;whiteSpace=wrap;" value="&lt;b style=&#39;font-size:13px&#39;&gt;SECURITY &amp;amp; EXPOSURE&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Both VMs have no public IP; administration is through Azure Bastion.&lt;br&gt;• The Spoke NIC NSG has a custom rule allowing TCP 3389 from the Hub VM (10.10.1.4/32).&lt;br&gt;• NAT Gateway provides outbound connectivity only; it does not provide unsolicited inbound access.&lt;br&gt;• Hardening to consider: the default AllowVnetInBound rule also covers the peered Hub address space, so add a higher-priority deny for other VirtualNetwork inbound traffic if RDP must be limited to 10.10.1.4." vertex="1">
+          <mxGeometry height="138" width="1070" x="700" y="916" as="geometry" />
+        </mxCell>
+        <mxCell id="verified" parent="1" style="rounded=1;arcSize=3;fillColor=#FFFFFF;strokeColor=#C8C6C4;strokeWidth=1.5;align=left;verticalAlign=top;spacing=14;spacingTop=10;fontSize=12;fontColor=#323130;html=1;whiteSpace=wrap;" value="&lt;b style=&quot;font-size:13px&quot;&gt;VERIFIED CONNECTIVITY&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Hub → Spoke: TCP 3389 test succeeded.&lt;br&gt;• Spoke outbound HTTPS test succeeded.&lt;br&gt;• Spoke outbound public IP observed: 68.218.144.148 (matches the&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;NAT public IP)." vertex="1">
+          <mxGeometry height="114" width="1070" x="700" y="1067" as="geometry" />
+        </mxCell>
+        <mxCell id="vJctCG-IretbHzTS-mQ9-1" parent="1" style="image;aspect=fixed;perimeter=ellipsePerimeter;html=1;align=center;shadow=0;dashed=0;spacingTop=3;image=img/lib/active_directory/internet_cloud.svg;points=[[0.522,0,0],[0.57,1,0],[0,0.562,0],[1,0.556,0],[0.905,0.274,0],[0.917,0.785,0],[0.1,0.872,0],[0.14,0.151,0]];labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="31.5" width="50" x="985" y="610" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

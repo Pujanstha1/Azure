@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#323130"/></marker></defs>
+<rect width="1200" height="560" fill="#FFFFFF"/>
+<text x="600.0" y="38" font-size="24" fill="#004E8C" text-anchor="middle" font-weight="bold">Queue Storage: decoupling producers from consumers</text>
+<rect x="40" y="150" width="230" height="130" rx="10" fill="#E6F2FB" stroke="#0078D4" stroke-width="2"/>
+<text x="155.0" y="176" font-size="15" fill="#0078D4" text-anchor="middle" font-weight="bold">Producer</text>
+<text x="155.0" y="200" font-size="13" fill="#323130" text-anchor="middle">web app / API</text>
+<text x="155.0" y="219" font-size="13" fill="#323130" text-anchor="middle">SendMessage</text>
+<rect x="380" y="130" width="430" height="170" rx="12" fill="#F1EAF8" stroke="#5C2D91" stroke-width="3"/>
+<text x="595" y="160" font-size="18" fill="#5C2D91" text-anchor="middle" font-weight="bold">Queue: orders</text>
+<rect x="405" y="185" width="66" height="70" rx="6" fill="#FFFFFF" stroke="#5C2D91" stroke-width="2"/>
+<text x="438" y="226" font-size="12" fill="#5C2D91" text-anchor="middle" font-weight="bold">msg 1</text>
+<rect x="483" y="185" width="66" height="70" rx="6" fill="#FFFFFF" stroke="#5C2D91" stroke-width="2"/>
+<text x="516" y="226" font-size="12" fill="#5C2D91" text-anchor="middle" font-weight="bold">msg 2</text>
+<rect x="561" y="185" width="66" height="70" rx="6" fill="#FFFFFF" stroke="#5C2D91" stroke-width="2"/>
+<text x="594" y="226" font-size="12" fill="#5C2D91" text-anchor="middle" font-weight="bold">msg 3</text>
+<rect x="639" y="185" width="66" height="70" rx="6" fill="#FFFFFF" stroke="#5C2D91" stroke-width="2"/>
+<text x="672" y="226" font-size="12" fill="#5C2D91" text-anchor="middle" font-weight="bold">msg 4</text>
+<rect x="717" y="185" width="66" height="70" rx="6" fill="#FFFFFF" stroke="#5C2D91" stroke-width="2"/>
+<text x="750" y="226" font-size="12" fill="#5C2D91" text-anchor="middle" font-weight="bold">msg 5</text>
+<text x="595" y="285" font-size="12" fill="#6B6B6B" text-anchor="middle">each message: up to 64 KiB, default TTL 7 days</text>
+<rect x="920" y="150" width="240" height="130" rx="10" fill="#E8F5E8" stroke="#107C10" stroke-width="2"/>
+<text x="1040.0" y="176" font-size="15" fill="#107C10" text-anchor="middle" font-weight="bold">Consumer(s)</text>
+<text x="1040.0" y="200" font-size="13" fill="#323130" text-anchor="middle">worker / Function</text>
+<text x="1040.0" y="219" font-size="13" fill="#323130" text-anchor="middle">Receive &gt; process &gt; Delete</text>
+<line x1="272" y1="215" x2="378" y2="215" stroke="#323130" stroke-width="2.5" marker-end="url(#arr)"/>
+<line x1="812" y1="215" x2="918" y2="215" stroke="#323130" stroke-width="2.5" marker-end="url(#arr)"/>
+<text x="325" y="200" font-size="12" fill="#0078D4" text-anchor="middle" font-weight="bold">1 send</text>
+<text x="865" y="200" font-size="12" fill="#107C10" text-anchor="middle" font-weight="bold">2 receive</text>
+<rect x="380" y="340" width="430" height="110" rx="12" fill="#FFF1E0" stroke="#D86500" stroke-width="2"/>
+<text x="595" y="368" font-size="15" fill="#D86500" text-anchor="middle" font-weight="bold">Visibility timeout (default 30 s)</text>
+<text x="595" y="394" font-size="12.5" fill="#323130" text-anchor="middle">Received message becomes invisible to other consumers.</text>
+<text x="595" y="414" font-size="12.5" fill="#323130" text-anchor="middle">Not deleted before it expires? It reappears (dequeue count + 1).</text>
+<text x="595" y="434" font-size="12.5" fill="#323130" text-anchor="middle">At-least-once delivery: make processing idempotent.</text>
+<rect x="900" y="340" width="260" height="110" rx="12" fill="#FDECEC" stroke="#C4262E" stroke-width="2"/>
+<text x="1030" y="368" font-size="15" fill="#C4262E" text-anchor="middle" font-weight="bold">Poison message</text>
+<text x="1030" y="394" font-size="12.5" fill="#323130" text-anchor="middle">dequeue count &gt; N</text>
+<text x="1030" y="414" font-size="12.5" fill="#323130" text-anchor="middle">move to a 'poison' queue</text>
+<text x="1030" y="434" font-size="12.5" fill="#323130" text-anchor="middle">alert, inspect, replay</text>
+<line x1="1030" y1="300" x2="1030" y2="338" stroke="#C4262E" stroke-width="2.5" marker-end="url(#arr)" stroke-dasharray="6 4"/>
+<rect x="40" y="340" width="300" height="110" rx="12" fill="#E6F2FB" stroke="#0078D4" stroke-width="2"/>
+<text x="190" y="368" font-size="15" fill="#0078D4" text-anchor="middle" font-weight="bold">Need more than this?</text>
+<text x="190" y="394" font-size="12.5" fill="#323130" text-anchor="middle">FIFO, topics, dead-letter,</text>
+<text x="190" y="414" font-size="12.5" fill="#323130" text-anchor="middle">transactions: use Service Bus.</text>
+<text x="190" y="434" font-size="12.5" fill="#323130" text-anchor="middle">Queue Storage = simple + cheap.</text>
+</svg>

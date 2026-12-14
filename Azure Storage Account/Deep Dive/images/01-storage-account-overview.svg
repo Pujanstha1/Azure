@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" font-family="DejaVu Sans, Segoe UI, Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#323130"/></marker></defs>
+<rect width="1200" height="640" fill="#FFFFFF"/>
+<text x="600.0" y="38" font-size="24" fill="#004E8C" text-anchor="middle" font-weight="bold">Azure Storage Account: one namespace, four core services</text>
+<rect x="40" y="70" width="1120" height="70" rx="10" fill="#F3F3F3" stroke="#6B6B6B" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="60" y="98" font-size="15" fill="#004E8C" text-anchor="start" font-weight="bold">Account-level settings (apply to everything inside):</text>
+<text x="60" y="124" font-size="14" fill="#323130" text-anchor="start">kind &amp; performance  |  redundancy  |  default access tier  |  networking  |  encryption  |  identity &amp; keys  |  monitoring</text>
+<rect x="40" y="170" width="1120" height="440" rx="14" fill="#FAFCFF" stroke="#0078D4" stroke-width="3"/>
+<text x="60" y="200" font-size="16" fill="#0078D4" text-anchor="start" font-weight="bold">Storage account  (name: 3-24 chars, lowercase letters + numbers, globally unique)</text>
+<rect x="65" y="225" width="255" height="290" rx="10" fill="#E8F5E8" stroke="#107C10" stroke-width="2"/>
+<text x="192" y="258" font-size="19" fill="#107C10" text-anchor="middle" font-weight="bold">Blob Storage</text>
+<text x="192" y="292" font-size="14" fill="#323130" text-anchor="middle">Object store for files,</text>
+<text x="192" y="316" font-size="14" fill="#323130" text-anchor="middle">images, backups, logs, data lake</text>
+<text x="192" y="340" font-size="14" fill="#323130" text-anchor="middle"></text>
+<text x="192" y="364" font-size="14" fill="#323130" text-anchor="middle">Container  &gt;  Blob</text>
+<text x="192" y="388" font-size="14" fill="#323130" text-anchor="middle">block | append | page</text>
+<rect x="73" y="530" width="239" height="60" rx="8" fill="#FFFFFF" stroke="#107C10" stroke-width="1.5"/>
+<text x="192" y="556" font-size="12" fill="#6B6B6B" text-anchor="middle">Endpoint</text>
+<text x="192" y="576" font-size="11.5" fill="#107C10" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, Consolas, monospace">&lt;acct&gt;.blob.core.windows.net</text>
+<rect x="337" y="225" width="255" height="290" rx="10" fill="#FFF1E0" stroke="#D86500" stroke-width="2"/>
+<text x="464" y="258" font-size="19" fill="#D86500" text-anchor="middle" font-weight="bold">Azure Files</text>
+<text x="464" y="292" font-size="14" fill="#323130" text-anchor="middle">Managed file shares</text>
+<text x="464" y="316" font-size="14" fill="#323130" text-anchor="middle">SMB and NFS protocols</text>
+<text x="464" y="340" font-size="14" fill="#323130" text-anchor="middle"></text>
+<text x="464" y="364" font-size="14" fill="#323130" text-anchor="middle">Share  &gt;  Directory  &gt;  File</text>
+<text x="464" y="388" font-size="14" fill="#323130" text-anchor="middle">lift-and-shift file servers</text>
+<rect x="345" y="530" width="239" height="60" rx="8" fill="#FFFFFF" stroke="#D86500" stroke-width="1.5"/>
+<text x="464" y="556" font-size="12" fill="#6B6B6B" text-anchor="middle">Endpoint</text>
+<text x="464" y="576" font-size="11.5" fill="#D86500" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, Consolas, monospace">&lt;acct&gt;.file.core.windows.net</text>
+<rect x="609" y="225" width="255" height="290" rx="10" fill="#F1EAF8" stroke="#5C2D91" stroke-width="2"/>
+<text x="736" y="258" font-size="19" fill="#5C2D91" text-anchor="middle" font-weight="bold">Queue Storage</text>
+<text x="736" y="292" font-size="14" fill="#323130" text-anchor="middle">Simple message queue</text>
+<text x="736" y="316" font-size="14" fill="#323130" text-anchor="middle">decouple app components</text>
+<text x="736" y="340" font-size="14" fill="#323130" text-anchor="middle"></text>
+<text x="736" y="364" font-size="14" fill="#323130" text-anchor="middle">Queue  &gt;  Message</text>
+<text x="736" y="388" font-size="14" fill="#323130" text-anchor="middle">up to 64 KiB per message</text>
+<rect x="617" y="530" width="239" height="60" rx="8" fill="#FFFFFF" stroke="#5C2D91" stroke-width="1.5"/>
+<text x="736" y="556" font-size="12" fill="#6B6B6B" text-anchor="middle">Endpoint</text>
+<text x="736" y="576" font-size="11.5" fill="#5C2D91" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, Consolas, monospace">&lt;acct&gt;.queue.core.windows.net</text>
+<rect x="881" y="225" width="255" height="290" rx="10" fill="#FDECEC" stroke="#C4262E" stroke-width="2"/>
+<text x="1008" y="258" font-size="19" fill="#C4262E" text-anchor="middle" font-weight="bold">Table Storage</text>
+<text x="1008" y="292" font-size="14" fill="#323130" text-anchor="middle">NoSQL key / attribute store</text>
+<text x="1008" y="316" font-size="14" fill="#323130" text-anchor="middle">schemaless rows</text>
+<text x="1008" y="340" font-size="14" fill="#323130" text-anchor="middle"></text>
+<text x="1008" y="364" font-size="14" fill="#323130" text-anchor="middle">Table  &gt;  Entity</text>
+<text x="1008" y="388" font-size="14" fill="#323130" text-anchor="middle">PartitionKey + RowKey</text>
+<rect x="889" y="530" width="239" height="60" rx="8" fill="#FFFFFF" stroke="#C4262E" stroke-width="1.5"/>
+<text x="1008" y="556" font-size="12" fill="#6B6B6B" text-anchor="middle">Endpoint</text>
+<text x="1008" y="576" font-size="11.5" fill="#C4262E" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, Consolas, monospace">&lt;acct&gt;.table.core.windows.net</text>
+<text x="600" y="626" font-size="12.5" fill="#6B6B6B" text-anchor="middle">Extra endpoints:  &lt;acct&gt;.dfs.core.windows.net (Data Lake Gen2)   |   &lt;acct&gt;.web.core.windows.net (static website)</text>
+</svg>
