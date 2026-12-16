@@ -25,7 +25,7 @@ A hands-on lab that protects a Windows Server VM in **Australia East** with **Az
 | 2. ASR replication configured and healthy | Completed (RPO 1 min, health *Healthy*) |
 | 3. ASR test failover, failover, re-protect, failback | Completed |
 | 4. Update Manager maintenance configuration | Configured |
-| 5. Azure Policy "Allowed locations" | Assigned; deployment-block test documented as steps |
+| 5. Azure Policy "Allowed locations" | Configured and Tested |
 
 ---
 
@@ -619,13 +619,3 @@ az group delete -n MyResourceGroup --force-deletion-types Microsoft.Compute/virt
 
 ---
 
-## Repository structure
-
-```
-azure-backup-dr-lab/
-├── README.md
-└── images/
-    ├── 01-create-vm-review.png
-    ├── ...
-    └── 29-policy-assignments-after.png
-```
