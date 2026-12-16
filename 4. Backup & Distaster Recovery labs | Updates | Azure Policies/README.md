@@ -288,7 +288,7 @@ Review the policy details (backup frequency, instant restore, retention and the 
 2. Inside the VM, create a text file in the root of `C:\` named `Pujans-Notebook.txt` with the text:
    `This Notebook belongs to Pujan. Lets back it up and retrieve it!`
 
-   ![Test file created in C:\](images/10-test-file-created.png)
+   ![alt text](images/10-test-file-created.png)
 
 3. In the Azure Portal open the VM → **Backup** → **Backup now** to trigger the initial backup. While it runs, the status shows a warning: *Initial backup pending*. This is expected.
 
@@ -559,6 +559,17 @@ Notes: the *Allowed locations* policy applies to **resources**. Resource-group l
 5. Delete the resource groups: `rg-ae-lab-001`, `rg-ae-lab-001-asr`, `Site-recovery-vault-RG`, and the auto-created `AzureBackupRG_*` (snapshot resource group).
 6. Delete the maintenance configuration `update-config-001` and remove the *Allowed locations* assignment if you no longer want it.
 7. Remove the `Allow-RDP` NSG rule (deleting the resource group does this).
+
+
+We can delete the groups through CLI
+```
+az resource list -o table
+
+az group delete -n MyResourceGroup   (Delete a resource group)
+
+az group delete -n MyResourceGroup --force-deletion-types Microsoft.Compute/virtualMachines
+
+```
 
 ---
 
