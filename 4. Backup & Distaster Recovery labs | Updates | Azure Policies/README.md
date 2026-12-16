@@ -419,7 +419,7 @@ Vault → **Monitoring → Backup jobs** lists every operation with status and d
 
 The infrastructure view shows the source VM and cache storage account in `australiaeast` and Azure Site Recovery plus the managed disk in `australiasoutheast`.
 
-### 9.2 Test failover (⏳ to do)
+### 9.2 Test failover 
 
 A test failover creates a VM from a recovery point in an **isolated test network** in the target region. It does **not** affect production or replication.
 
