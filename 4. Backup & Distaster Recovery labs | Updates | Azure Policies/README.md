@@ -487,9 +487,24 @@ A schedule is mandatory for guest patching. The portal blocks the form with *Sch
 
 **Azure Policy** evaluates resources against rules (policy definitions) and can **audit**, **deny**, or automatically **remediate** non-compliant resources. Organisations use it to enforce standards consistently: allowed regions, allowed VM sizes, mandatory tags, required encryption, and so on, instead of relying on every engineer to remember the rules.
 
+### Where can Azure Policy be applied?
+
+Azure Policy is not limited to locations or to one level of Azure. A policy can be assigned at different **scopes**, and child scopes inherit it:
+
+| Scope | Applies to |
+|---|---|
+| Management group | All subscriptions under the group |
+| Subscription | All resource groups and resources in the subscription |
+| Resource group | Resources in that resource group |
+| Individual resource | That resource only |
+
+Specific child scopes can also be excluded from an assignment.
+
+**This example uses one built-in policy, *Allowed locations*, assigned at subscription scope.**
+
 ### Scenario
 
-A new junior cloud engineer is asked to deploy a VM. By mistake they select **East US**. The company policy says resources may only be deployed in Australia (data sovereignty and latency). With the **Allowed locations** policy assigned, Azure **rejects** the deployment before anything is created and returns a `RequestDisallowedByPolicy` error that names the policy. No non-compliant VM exists, and no cost or compliance problem is created.
+A new junior cloud engineer is asked to deploy a resource. By mistake they select **East US**. The company policy says resources may only be deployed in Australia (data sovereignty and latency). With the **Allowed locations** policy assigned, Azure **rejects** the deployment before anything is created and returns a `RequestDisallowedByPolicy` error that names the policy. No non-compliant resource exists, and no cost or compliance problem is created.
 
 ### Assign the policy
 
@@ -510,8 +525,6 @@ A new junior cloud engineer is asked to deploy a VM. By mistake they select **Ea
 
 3. **Parameters → Allowed locations:** select **Australia East** (`australiaeast`) and **Australia Southeast** (`australiasoutheast`).
 
-   > ⚠️ **Pick Australia Southeast, not Southeast Asia.** The two are easy to confuse in the list (Southeast Asia is Singapore). Australia Southeast must be allowed, otherwise Azure Site Recovery cannot create the recovery resources in the DR region.
-
    ![Assign policy: Parameters](images/28-assign-policy-parameters.png)
 
 4. **Review + create → Create.** The assignment now appears in the list as a *Policy*:
@@ -520,29 +533,62 @@ A new junior cloud engineer is asked to deploy a VM. By mistake they select **Ea
 
 Policy assignments can take several minutes (Microsoft documents up to about 30) to start enforcing.
 
-### Test the policy (⏳ to do)
+### Test the policy
 
-1. Try to create a resource in **East US**, for example a storage account (cheap to attempt; nothing is created if it is blocked).
-2. **Expected result:** validation fails with `RequestDisallowedByPolicy` naming the *Allowed locations* assignment.
-3. Repeat in **Australia East**. It should succeed.
+#### Check 1: Create a resource in a region that is not allowed
 
-Notes: the *Allowed locations* policy applies to **resources**. Resource-group locations are controlled by a separate built-in policy (*Allowed locations for resource groups*). Policies are not retroactive: existing resources stay, but they show as non-compliant in **Compliance**.
+1. Portal → **Storage accounts → Create**.
+2. Set **Region** to **East US** and fill in the other required fields.
+3. Select **Review + create**.
+
+**Result:** validation failed and the storage account was **not created**. The error has this form:
+
+```text
+Code: RequestDisallowedByPolicy
+Message: Resource '<storage-account-name>' was disallowed by policy.
+Policy assignment: Allowed locations
+```
+
+![Storage account blocked in East US](images/30-policy-test-eastus-denied.png)
+
+#### Check 2: Create the same resource in an allowed region
+
+1. Go back to the **Basics** tab.
+2. Change **Region** to **Australia East**.
+3. Select **Review + create → Create**.
+
+**Result:** validation passed and the deployment succeeded.
+
+![Storage account allowed in Australia East](images/31-policy-test-australiaeast-success.png)
+
+#### Summary
+
+| Test | Region | Expected | Actual |
+|---|---|---|---|
+| Create storage account | East US | Denied | Denied (`RequestDisallowedByPolicy`) |
+| Create storage account | Australia East | Allowed | Created |
+
+### Notes
+
+- The *Allowed locations* policy applies to **resources**. Resource-group locations are controlled by a separate built-in policy (*Allowed locations for resource groups*).
+- Resources that use the `global` location are not blocked by this policy.
+- A deny policy does not remove existing resources. Those in other regions stay, but show as non-compliant under **Compliance**.
 
 ---
 
 ## 12. Verification checklist
 
-- [x] VM `vm-ae-lab-001` running in Australia East
-- [x] Recovery Services vault created in the same region as the VM
-- [x] Backup policy `DailyPolicy-Vault` created and VM protected
-- [x] Initial backup completed (*Success*), restore points visible
-- [x] Test file restored on a new VM (`recovery-backup-pujan`)
-- [x] ASR replication to Australia Southeast: *Healthy / Protected*, RPO 1 min
-- [ ] ASR test failover performed and cleaned up
-- [ ] Failover, re-protect and failback performed
-- [x] Update Manager maintenance configuration validated and created
-- [x] *Allowed locations* policy assigned
-- [ ] Deployment to a disallowed region blocked (test)
+- VM `vm-ae-lab-001` running in Australia East
+- Recovery Services vault created in the same region as the VM
+- Backup policy `DailyPolicy-Vault` created and VM protected
+- Initial backup completed (*Success*), restore points visible
+- Test file restored on a new VM (`recovery-backup-pujan`)
+- ASR replication to Australia Southeast: *Healthy / Protected*, RPO 1 min
+- ASR test failover performed and cleaned up
+- Failover, re-protect and failback performed
+- Update Manager maintenance configuration validated and created
+- *Allowed locations* policy assigned
+- Deployment to a disallowed region blocked (test)
 
 ---
 
