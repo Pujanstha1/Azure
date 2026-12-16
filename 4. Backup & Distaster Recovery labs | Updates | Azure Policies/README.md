@@ -410,11 +410,11 @@ Vault → **Monitoring → Backup jobs** lists every operation with status and d
 
 | Property | What to check | Observed |
 |---|---|---|
-| Replication health | Healthy | ✅ Healthy |
-| Status | Protected | ✅ Protected |
+| Replication health | Healthy | Healthy |
+| Status | Protected | Protected |
 | RPO | Data you could lose | **1 min** |
-| Agent status | Healthy | ✅ Healthy (version 9.69.8009.1) |
-| Configuration issues | None | ✅ No issues |
+| Agent status | Healthy | Healthy (version 9.69.8009.1) |
+| Configuration issues | None | No issues |
 | Last successful test failover | A recent date | *Performed successfully* (next step) |
 
 The infrastructure view shows the source VM and cache storage account in `australiaeast` and Azure Site Recovery plus the managed disk in `australiasoutheast`.
