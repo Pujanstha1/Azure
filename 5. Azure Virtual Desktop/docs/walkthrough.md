@@ -6,28 +6,26 @@ Identifiers and email addresses in the screenshots are blacked out.
 
 ## 1. Budget alert
 
-I set a monthly budget first: **USD 50**, with alerts at 50% and 80%. A budget warns about spend but does not stop it.
+I set a monthly budget first: **USD 50**, with alerts at 50% and 80%. <br>A budget warns about spend but does not stop it.
 
 <img src="../images/01-budget.png" alt="Budget with alerts" width="90%">
 
 
 ## 2. Resource group
 
-`rg-austech-avd-lab-001` in Australia East, tagged `project=avd-lab` and `environment=lab`.
+`rg-austech-avd-lab-001` in Australia East, <br>tagged `project=avd-lab` and `environment=lab`.
 
 <img src="../images/02-resource-group.png" alt="Resource group review" width="70%">
 
 ## 3. Network security group
 
-`nsg-avd-hosts` with **no custom inbound rules**. The default rules deny inbound traffic from the internet.
+`nsg-avd-hosts` with **no custom inbound rules**. <br>The default rules deny inbound traffic from the internet.
 
 <img src="../images/03-nsg.png" alt="NSG review" width="70%">
 
 ## 4. Virtual network
 
-`vnet-austec-avd-aue` (10.0.0.0/16) with a private subnet `snet-avd-hosts` (10.0.0.0/24) linked to the NSG. Bastion, Firewall and DDoS Protection were left off to control cost.
-
-*The VNet name is missing an "h" (`austec`). I left it as deployed.*
+`vnet-austec-avd-aue` (10.0.0.0/16) with a private subnet `snet-avd-hosts` (10.0.0.0/24) linked to the NSG. <br>Bastion, Firewall and DDoS Protection were left off to control cost.
 
 ![VNet review](../images/04-vnet.png)
 
@@ -41,7 +39,7 @@ Registered `Microsoft.DesktopVirtualization` on the subscription.
 
 ## 6. Users and groups
 
-Two test users (`finance1`, `support1`) and two security groups (`grp-avd-finance`, `grp-avd-itsupport`). Access is granted to groups, not individuals.
+Two test users (`finance1`, `support1`) and two security groups (`grp-avd-finance`, `grp-avd-itsupport`). <br>Access is granted to groups, not individuals.
 
 ![Test users](../images/07-users.png)
 
@@ -49,7 +47,11 @@ Two test users (`finance1`, `support1`) and two security groups (`grp-avd-financ
 
 ## 7. Host pool
 
-`hp-austech-avd-aue`: pooled, depth-first, maximum 2 sessions per host, standard management.
+`hp-austech-avd-aue`: 
+- pooled, 
+- depth-first, 
+- maximum 2 sessions per host, 
+- standard management.
 
 ![Host pool review](../images/10-hostpool-review.png)
 
@@ -57,7 +59,7 @@ Two test users (`finance1`, `support1`) and two security groups (`grp-avd-financ
 
 ## 8. NAT gateway
 
-The subnet is private, so session hosts need an explicit outbound route. `nat-avd-aue` (StandardV2) with public IP `pip-nat-avd-aue` provides it without allowing inbound connections.
+The subnet is private, so session hosts need an explicit outbound route. <br>`nat-avd-aue` (StandardV2) with public IP `pip-nat-avd-aue` provides it without allowing inbound connections.
 
 <img src="../images/12-nat-gateway.png" alt="NAT gateway review" width="70%">
 
@@ -83,7 +85,7 @@ Azure creates each VM, NIC and disk, joins it to Entra ID, then installs the AVD
 
 ## 10. Application group and workspace
 
-Both groups were assigned to `hp-austech-avd-aue-DAG`, which the portal created with the host pool. I then created `ws-austech-avd` and registered the application group.
+Both groups were assigned to `hp-austech-avd-aue-DAG`, which the portal created with the host pool. <br>I then created `ws-austech-avd` and registered the application group.
 
 ![Group assignments](../images/16-assignments.png)
 
